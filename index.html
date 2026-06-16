@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Pertumbuhan & Perkembangan Tanaman</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, #f0fdf4, #ecfdf5, #f0fdf4);
+        }
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom Scrollbar for left content panel */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+        /* Aspects aspect ratio lock for presentation feel */
+        @media (min-width: 1024px) {
+            .ratio-container {
+                aspect-ratio: 16 / 9;
+                max-height: 90vh;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-4 md:p-6 text-slate-800">
+
+    <!-- Container Utama dengan Rasio 16:9 (Responsif Desktop) -->
+    <div class="w-full max-w-7xl bg-white/80 backdrop-blur-md rounded-3xl shadow-2xl border border-emerald-100 overflow-hidden ratio-container flex flex-col lg:flex-row">
+        
+        <!-- ================= BELAHAN KIRI: MENU & KONTEN (Tujuan, Materi, Evaluasi) ================= -->
+        <div class="w-full lg:w-1/2 flex flex-col h-full bg-slate-50/50 border-b lg:border-b-0 lg:border-r border-emerald-100/60 overflow-hidden">
+            
+            <!-- Header Identitas Sekolah & Penyusun -->
+            <header class="p-4 sm:p-5 bg-gradient-to-r from-emerald-800 to-teal-900 text-white shadow-md relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-32 h-32 bg-emerald-700/20 rounded-full blur-xl"></div>
+                <div class="flex items-start gap-3 relative z-10">
+                    <div class="p-2.5 bg-emerald-500/20 rounded-xl border border-emerald-400/30">
+                        <i data-lucide="sprout" class="w-6 h-6 text-emerald-300 animate-pulse"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold bg-emerald-900/40 px-2 py-0.5 rounded-full border border-emerald-700">Biologi SMA Kelas XI • Fase F</span>
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight mt-1 line-clamp-1">Pertumbuhan & Perkembangan Tanaman</h1>
+                        <p class="text-[11px] text-emerald-100/90 mt-0.5 font-medium">
+                            Penyusun: <span class="font-semibold text-emerald-200">Suchiana Butar Butar, M.Pd</span> — SMAN 2 Palangka Raya
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Navigasi Menu Interaktif (Tabs) -->
+            <div class="px-4 py-2.5 bg-white border-b border-emerald-100 flex gap-2">
+                <button onclick="switchTab('tujuan')" id="btn-tujuan" class="tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all duration-300 bg-emerald-600 text-white shadow-sm shadow-emerald-600/10">
+                    <i data-lucide="target" class="w-4 h-4"></i>
+                    <span>Tujuan</span>
+                </button>
+                <button onclick="switchTab('materi')" id="btn-materi" class="tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all duration-300 text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span>Materi</span>
+                </button>
+                <button onclick="switchTab('evaluasi')" id="btn-evaluasi" class="tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all duration-300 text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                    <span>Evaluasi</span>
+                </button>
+            </div>
+
+            <!-- Area Konten (Dapat Di-scroll) -->
+            <div class="flex-1 overflow-y-auto p-4 sm:p-6 custom-scroll bg-gradient-to-b from-white to-slate-50">
+                
+                <!-- TAB 1: TUJUAN PEMBELAJARAN -->
+                <div id="tab-tujuan" class="tab-content space-y-4">
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4">
+                        <h3 class="text-sm font-bold text-emerald-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <i data-lucide="compass" class="w-4 h-4 text-emerald-600"></i> Alur Capaian Pembelajaran
+                        </h3>
+                        <p class="text-xs text-emerald-800 leading-relaxed">
+                            Melalui media interaktif ini, peserta didik diharapkan mampu menganalisis konsep pertumbuhan dan perkembangan makhluk hidup serta menyajikan hasil penyelidikan pengaruh faktor luar terhadap proses pertumbuhan dan perkembangan tanaman secara kritis, kreatif, dan kolaboratif.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest px-1">Tujuan Khusus Pembelajaran:</h4>
+                        
+                        <div class="flex items-start gap-3 bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+                            <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">1</span>
+                            <p class="text-xs text-slate-600 leading-relaxed">Mampu membedakan konsep **pertumbuhan** (kuantitatif, irreversibel) dan **perkembangan** (kualitatif, reversibel) pada tanaman dengan tepat.</p>
+                        </div>
+
+                        <div class="flex items-start gap-3 bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+                            <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">2</span>
+                            <p class="text-xs text-slate-600 leading-relaxed">Mengidentifikasi fase-fase penting dalam perkembangan biji dimulai dari proses **imbibisi**, perkecambahan (**epigeal & hipogeal**), hingga organogenesis.</p>
+                        </div>
+
+                        <div class="flex items-start gap-3 bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+                            <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">3</span>
+                            <p class="text-xs text-slate-600 leading-relaxed">Menganalisis pengaruh faktor internal (**hormon tanaman** seperti auksin, giberelin, sitokinin) dan faktor eksternal (**cahaya, air, suhu, nutrisi**).</p>
+                        </div>
+
+                        <div class="flex items-start gap-3 bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+                            <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">4</span>
+                            <p class="text-xs text-slate-600 leading-relaxed">Merancang eksperimen sederhana serta memvisualisasikan struktur tanaman menggunakan modul realitas virtual / 3D Assemblr.</p>
+                        </div>
+                    </div>
+
+                    <!-- Petunjuk Belajar -->
+                    <div class="bg-blue-50 border border-blue-100 rounded-xl p-3 flex gap-2.5 mt-2">
+                        <i data-lucide="info" class="w-5 h-5 text-blue-600 shrink-0 mt-0.5"></i>
+                        <p class="text-[11px] text-blue-800 leading-relaxed">
+                            <strong>Petunjuk Eksplorasi:</strong> Bacalah ringkasan materi di tab <strong>Materi</strong>, kemudian gunakan simulasi 3D di belahan kanan layar untuk melihat struktur pertumbuhan real-time sebelum menguji pemahaman Anda di tab <strong>Evaluasi</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- TAB 2: URAIAN MATERI -->
+                <div id="tab-materi" class="tab-content hidden space-y-5">
+                    <!-- Navigasi Sub-Materi internal -->
+                    <div class="flex border-b border-slate-200 text-xs font-semibold gap-4 overflow-x-auto pb-1.5">
+                        <button onclick="subMateri(1)" id="sub-1" class="text-emerald-600 border-b-2 border-emerald-600 pb-1.5 px-1 shrink-0">Konsep Dasar</button>
+                        <button onclick="subMateri(2)" id="sub-2" class="text-slate-500 hover:text-slate-800 pb-1.5 px-1 shrink-0">Perkecambahan</button>
+                        <button onclick="subMateri(3)" id="sub-3" class="text-slate-500 hover:text-slate-800 pb-1.5 px-1 shrink-0">Faktor Pendukung</button>
+                    </div>
+
+                    <!-- Sub Materi 1 -->
+                    <div id="konten-sub-1" class="space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded font-bold">BAGIAN 1</span>
+                            <h3 class="text-sm font-bold text-slate-800">Pertumbuhan vs Perkembangan</h3>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Tanaman mengalami dua proses yang berjalan beriringan namun memiliki perbedaan mendasar yang sangat esensial:
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+                            <div class="bg-gradient-to-br from-emerald-50 to-emerald-100/40 p-3 rounded-xl border border-emerald-100">
+                                <h4 class="text-xs font-bold text-emerald-900 flex items-center gap-1 mb-1">
+                                    <i data-lucide="trending-up" class="w-3.5 h-3.5 text-emerald-700"></i> Pertumbuhan
+                                </h4>
+                                <p class="text-[11px] text-slate-600 leading-relaxed">
+                                    Proses pertambahan ukuran, volume, tinggi, atau massa sel yang bersifat <strong>Kuantitatif</strong> (dapat diukur dengan angka) serta <strong>Irreversibel</strong> (tidak dapat kembali ke bentuk semula). Disebabkan pembelahan dan pemanjangan sel.
+                                </p>
+                            </div>
+                            <div class="bg-gradient-to-br from-teal-50 to-teal-100/40 p-3 rounded-xl border border-teal-100">
+                                <h4 class="text-xs font-bold text-teal-900 flex items-center gap-1 mb-1">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-teal-700"></i> Perkembangan
+                                </h4>
+                                <p class="text-[11px] text-slate-600 leading-relaxed">
+                                    Proses spesialisasi sel menuju tingkat kedewasaan / kematangan organ yang bersifat <strong>Kualitatif</strong> (tidak dapat diukur langsung) dan seringkali <strong>Reversibel</strong>. Contoh: Munculnya bunga dan buah.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub Materi 2 -->
+                    <div id="konten-sub-2" class="hidden space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded font-bold">BAGIAN 2</span>
+                            <h3 class="text-sm font-bold text-slate-800">Proses Perkecambahan Biji</h3>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Perkecambahan diawali dengan proses masuknya air ke dalam biji (<strong>Imbibisi</strong>) yang mengaktifkan hormon giberelin untuk memicu sintesis enzim hidrolitik. Berdasarkan posisi kotiledon saat berkecambah, dibedakan menjadi:
+                        </p>
+                        <div class="space-y-2.5">
+                            <div class="p-3 bg-white rounded-lg border border-slate-100 shadow-sm flex gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-xs shrink-0">Ep</div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-800">Perkecambahan Epigeal</h4>
+                                    <p class="text-[11px] text-slate-500">Hipokotil memanjang sehingga kotiledon (keping biji) terangkat ke atas permukaan tanah. Contoh: Kacang hijau, kacang tanah.</p>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-white rounded-lg border border-slate-100 shadow-sm flex gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-xs shrink-0">Hi</div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-800">Perkecambahan Hipogeal</h4>
+                                    <p class="text-[11px] text-slate-500">Epikotil memanjang sehingga kotiledon tetap berada di dalam atau di bawah permukaan tanah. Contoh: Jagung, kacang kapri.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub Materi 3 -->
+                    <div id="konten-sub-3" class="hidden space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded font-bold">BAGIAN 3</span>
+                            <h3 class="text-sm font-bold text-slate-800">Faktor-Faktor Pengaruh</h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <h4 class="text-[11px] font-bold text-emerald-800 border-b pb-1">Faktor Internal (Dalam)</h4>
+                                <ul class="text-[11px] text-slate-600 space-y-1 list-disc list-inside">
+                                    <li><strong>Gen:</strong> Pembawa sifat hereditas tanaman.</li>
+                                    <li><strong>Auksin:</strong> Dominansi apikal, pemanjangan sel.</li>
+                                    <li><strong>Giberelin:</strong> Perkecambahan biji, raksasa tanaman.</li>
+                                    <li><strong>Sitokinin:</strong> Pembelahan sel (sitokinesis), tunda penuaan.</li>
+                                    <li><strong>Asam Absisat (ABA):</strong> Dormansi biji, menutup stomata.</li>
+                                </ul>
+                            </div>
+                            <div class="space-y-2">
+                                <h4 class="text-[11px] font-bold text-emerald-800 border-b pb-1">Faktor Eksternal (Luar)</h4>
+                                <ul class="text-[11px] text-slate-600 space-y-1 list-disc list-inside">
+                                    <li><strong>Cahaya:</strong> Diperlukan fotosintesis, memicu etiolasi bila kurang.</li>
+                                    <li><strong>Suhu:</strong> Memengaruhi aktivitas kerja enzim metabolisme.</li>
+                                    <li><strong>Air & Kelembapan:</strong> Medium reaksi kimia, turgor sel.</li>
+                                    <li><strong>Nutrisi:</strong> Makronutrien (N, P, K) & Mikronutrien (Fe, Mn, Zn).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: EVALUASI (10 Soal Pilihan Ganda dengan 5 Opsi) -->
+                <div id="tab-evaluasi" class="tab-content hidden space-y-4">
+                    
+                    <!-- Progress Bar & Skor -->
+                    <div class="flex items-center justify-between bg-emerald-50 px-3 py-2.5 rounded-xl border border-emerald-100 text-xs">
+                        <div class="font-semibold text-emerald-800">Soal <span id="idx-sekarang">1</span> dari 10</div>
+                        <div class="font-semibold text-emerald-900 bg-emerald-200/50 px-2.5 py-0.5 rounded-full">
+                            Skor: <span id="skor-saat-ini">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Tempat Soal -->
+                    <div id="area-kuis" class="space-y-4">
+                        <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+                            <p id="teks-soal" class="text-xs font-semibold text-slate-800 leading-relaxed">
+                                Loading soal...
+                            </p>
+                        </div>
+
+                        <!-- 5 Opsi Jawaban (A, B, C, D, E) -->
+                        <div class="space-y-2" id="opsi-jawaban">
+                            <!-- Tombol opsi di-generate secara dinamis oleh JS -->
+                        </div>
+
+                        <!-- Tombol Navigasi / Next -->
+                        <div class="flex justify-end pt-2">
+                            <button id="btn-next" onclick="nextSoal()" disabled class="bg-slate-300 text-slate-500 cursor-not-allowed py-2 px-4 rounded-xl text-xs font-bold flex items-center gap-1 transition-all duration-300">
+                                <span>Berikutnya</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hasil Akhir Evaluasi (Hidden Default) -->
+                    <div id="hasil-kuis" class="hidden text-center py-6 px-4 bg-white border border-emerald-100 rounded-2xl shadow-sm space-y-4">
+                        <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-2xl font-extrabold shadow-inner">
+                            🎉
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-base text-slate-800">Evaluasi Selesai!</h3>
+                            <p class="text-xs text-slate-500 mt-1">Luar biasa! Kamu telah menyelesaikan seluruh rangkaian evaluasi.</p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl max-w-xs mx-auto border border-slate-100">
+                            <span class="text-xs text-slate-500">Nilai Akhir Kamu:</span>
+                            <div class="text-3xl font-black text-emerald-600 mt-1" id="nilai-akhir">0</div>
+                            <span class="text-[10px] text-slate-400" id="pesan-kelulusan">Hebat! Terus tingkatkan belajarmu.</span>
+                        </div>
+                        <button onclick="restartKuis()" class="mx-auto bg-emerald-600 text-white py-2 px-5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 hover:bg-emerald-700 transition duration-300 shadow-md">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            <span>Ulangi Evaluasi</span>
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Footer Hak Cipta -->
+            <footer class="p-3 bg-white border-t border-slate-100 text-center text-[10px] text-slate-400 font-medium">
+                © 2026 SMAN 2 Palangka Raya • Dikembangkan oleh Suchiana Butar Butar, M.Pd
+            </footer>
+        </div>
+
+        <!-- ================= BELAHAN KANAN: FRAME AR/3D ASSEMBLR (Full Height) ================= -->
+        <div class="w-full lg:w-1/2 h-96 lg:h-full bg-slate-900 relative flex flex-col">
+            
+            <!-- Floating Label Penanda Modul 3D/AR -->
+            <div class="absolute top-4 left-4 z-20 bg-slate-900/90 backdrop-blur-md text-white text-[11px] px-3 py-1.5 rounded-full border border-slate-700 shadow-lg flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span class="font-bold tracking-wide uppercase text-emerald-300">Simulasi 3D/AR Aktif</span>
+            </div>
+
+            <!-- Hint Navigasi Iframe -->
+            <div class="absolute bottom-4 left-4 right-4 z-20 bg-slate-900/80 backdrop-blur-md text-white text-[10px] p-2 rounded-lg border border-slate-700/60 shadow-lg text-center hidden sm:block pointer-events-none">
+                <p class="text-slate-300"><i class="inline-block w-3 h-3 text-emerald-400" data-lucide="mouse-pointer"></i> Klik dan drag untuk memutar model 3D. Gunakan scroll mouse untuk Zoom-In / Zoom-Out.</p>
+            </div>
+
+            <!-- Container Iframe Assemblr Edu (Responsif & Mengisi Seluruh Layar Kanan) -->
+            <div class="w-full h-full flex-1 relative bg-slate-950 flex items-center justify-center">
+                <!-- Loader Animasi Sebelum Iframe Selesai Load -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900 text-slate-400 z-10" id="iframe-loader">
+                    <svg class="animate-spin h-8 w-8 text-emerald-500 mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <p class="text-xs font-medium tracking-wide">Menghubungkan ke Server Assemblr 3D...</p>
+                </div>
+
+                <!-- Iframe Assemblr Edu -->
+                <iframe 
+                    class="w-full h-full border-0 absolute inset-0 z-0"
+                    src="https://viewer.assemblrworld.com/Embed/-rmRWK5mtk96n6rhFnVb" 
+                    allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                    allowfullscreen
+                    onload="hilangkanLoader()">
+                </iframe>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Script Logika Aplikasi & Bank Soal -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Fungsi menghilangkan loader setelah iframe termuat sempurna
+        function hilangkanLoader() {
+            document.getElementById('iframe-loader').classList.add('hidden');
+        }
+
+        // Logika Perpindahan Tab Menu Utama
+        function switchTab(tabId) {
+            // Ambil semua konten tab
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            // Ambil semua button tab
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all duration-300 text-slate-600 hover:bg-slate-100";
+            });
+
+            // Aktifkan tab terpilih
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.className = "tab-btn flex-1 py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all duration-300 bg-emerald-600 text-white shadow-sm shadow-emerald-600/10";
+        }
+
+        // Logika Perpindahan Sub-Materi (Internal Tab Materi)
+        function subMateri(subId) {
+            // Sembunyikan semua sub materi
+            document.getElementById('konten-sub-1').classList.add('hidden');
+            document.getElementById('konten-sub-2').classList.add('hidden');
+            document.getElementById('konten-sub-3').classList.add('hidden');
+
+            // Reset style semua sub-btn
+            document.getElementById('sub-1').className = "text-slate-500 hover:text-slate-800 pb-1.5 px-1 shrink-0";
+            document.getElementById('sub-2').className = "text-slate-500 hover:text-slate-800 pb-1.5 px-1 shrink-0";
+            document.getElementById('sub-3').className = "text-slate-500 hover:text-slate-800 pb-1.5 px-1 shrink-0";
+
+            // Aktifkan sub terpilih
+            document.getElementById('konten-sub-' + subId).classList.remove('hidden');
+            document.getElementById('sub-' + subId).className = "text-emerald-600 border-b-2 border-emerald-600 pb-1.5 px-1 shrink-0 font-bold";
+        }
+
+
+        // ================= DATA BANK SOAL EVALUASI (10 SOAL MULTIPLE CHOICE OPSI A-E) =================
+        const bankSoal = [
+            {
+                pertanyaan: "Pertambahan tinggi tanaman yang disebabkan oleh aktivitas meristem apikal di ujung akar dan batang merupakan contoh dari...",
+                opsi: [
+                    "A. Perkembangan fisiologis tanaman yang reversibel",
+                    "B. Pertumbuhan primer yang bersifat kuantitatif & irreversibel",
+                    "C. Pertumbuhan sekunder oleh jaringan kambium gabus",
+                    "D. Diferensiasi sel epidermis menuju kematangan seksual",
+                    "E. Proses fotomorfogenesis akibat paparan cahaya penuh"
+                ],
+                kunci: 1, // B (indeks ke-1)
+                pembahasan: "Pertumbuhan primer terjadi akibat aktivitas pembelahan meristem apikal di ujung akar dan batang, bersifat kuantitatif (bisa diukur) serta irreversibel."
+            },
+            {
+                pertanyaan: "Dalam fase perkecambahan biji, proses penyerapan molekul air oleh biji kering secara pasif untuk memicu aktivitas selular awal disebut...",
+                opsi: [
+                    "A. Transpirasi air",
+                    "B. Imbibisi",
+                    "C. Gutasi seluler",
+                    "D. Osmosis terbalik",
+                    "E. Fotosintesis awal"
+                ],
+                kunci: 1, // B
+                pembahasan: "Imbibisi adalah penyerapan air oleh biji kering yang memicu aktifnya giberelin dan metabolisme biji untuk mulai berkecambah."
+            },
+            {
+                pertanyaan: "Pada kacang hijau (Phaseolus radiatus), saat berkecambah bagian hipokotil memanjang sehingga mengangkat keping biji ke atas tanah. Tipe perkecambahan ini dinamakan...",
+                opsi: [
+                    "A. Hipogeal",
+                    "B. Epigeal",
+                    "C. Monokotil",
+                    "D. Endogen",
+                    "E. Eksogen"
+                ],
+                kunci: 1, // B
+                pembahasan: "Perkecambahan Epigeal ditandai dengan terangkatnya kotiledon ke atas permukaan tanah akibat pemanjangan bagian hipokotil."
+            },
+            {
+                pertanyaan: "Hormon tumbuhan yang sangat berperan dalam mendorong pembelahan sel (sitokinesis) serta berguna menghambat proses penuaan daun adalah...",
+                opsi: [
+                    "A. Giberelin",
+                    "B. Sitokinin",
+                    "C. Auksin",
+                    "D. Asam Absisat",
+                    "E. Etilen"
+                ],
+                kunci: 1, // B
+                pembahasan: "Sitokinin berperan utama merangsang sitokinesis (pembelahan sel), menunda penuaan organ tumbuhan, dan merangsang pertumbuhan tunas lateral."
+            },
+            {
+                pertanyaan: "Bila ujung batang tanaman dipotong, maka tunas ketiak daun (tunas lateral) akan segera tumbuh lebat. Hal tersebut terjadi karena hilangnya pengaruh hormon...",
+                opsi: [
+                    "A. Giberelin pada nodus daun",
+                    "B. Auksin yang menekan dominansi apikal",
+                    "C. Sitokinin di dalam meristem pucuk",
+                    "D. Gas etilen pembusuk buah",
+                    "E. Asam Traumalin penyembuh luka"
+                ],
+                kunci: 1, // B
+                pembahasan: "Ujung batang (pucuk apikal) memproduksi auksin tinggi yang menyebabkan dominansi apikal. Jika dipotong, konsentrasi auksin turun dan tunas lateral mulai berkembang."
+            },
+            {
+                pertanyaan: "Fenomena tanaman yang tumbuh sangat cepat, batangnya sangat tinggi tetapi lemah, rapuh, dan daunnya pucat kekuningan akibat diletakkan di tempat gelap disebut...",
+                opsi: [
+                    "A. Fotoperiodisme",
+                    "B. Etiolasi",
+                    "C. Klorosis",
+                    "D. Dormansi",
+                    "E. Fototropisme"
+                ],
+                kunci: 1, // B
+                pembahasan: "Etiolasi adalah pertumbuhan abnormal yang sangat cepat di tempat gelap akibat tidak dihambatnya auksin oleh cahaya matahari, dicirikan batang lemah dan pucat."
+            },
+            {
+                pertanyaan: "Hormon apa yang dilepaskan tumbuhan untuk mempercepat pematangan buah serta merangsang gugurnya daun saat memasuki musim kemarau?",
+                opsi: [
+                    "A. Auksin",
+                    "B. Gas Etilen",
+                    "C. Sitokinin",
+                    "D. Giberelin",
+                    "E. Kalin"
+                ],
+                kunci: 1, // B
+                pembahasan: "Gas Etilen bekerja mempercepat proses pematangan buah, serta bekerja sama dengan asam absisat dalam memicu gugurnya daun (absisi)."
+            },
+            {
+                pertanyaan: "Unsur hara makro (makronutrien) yang sangat dibutuhkan oleh tumbuhan sebagai komponen pembentuk klorofil dan protein utama adalah...",
+                opsi: [
+                    "A. Nitrogen (N)",
+                    "B. Besi (Fe)",
+                    "C. Boron (B)",
+                    "D. Tembaga (Cu)",
+                    "E. Seng (Zn)"
+                ],
+                kunci: 0, // A
+                pembahasan: "Nitrogen adalah unsur makro esensial yang menyusun asam amino (protein), asam nukleat, dan klorofil."
+            },
+            {
+                pertanyaan: "Saat tanaman mengalami stres kekeringan di musim kemarau ekstrem, stomata akan ditutup untuk mencegah kehilangan air yang berlebih. Hormon yang berperan menutup stomata ini adalah...",
+                opsi: [
+                    "A. Auksin",
+                    "B. Sitokinin",
+                    "C. Asam Absisat",
+                    "D. Giberelin",
+                    "E. Traumalin"
+                ],
+                kunci: 2, // C
+                pembahasan: "Asam Absisat (ABA) memicu penutupan stomata pada daun saat tanaman mengalami cekaman atau stres air untuk mengurangi laju transpirasi."
+            },
+            {
+                pertanyaan: "Seorang siswa meneliti pertumbuhan kecambah di bawah pengaruh warna cahaya yang berbeda. Cahaya matahari langsung dikelompokkan sebagai faktor...",
+                opsi: [
+                    "A. Genetik tumbuhan",
+                    "B. Hormonal internal",
+                    "C. Eksternal fisis",
+                    "D. Kimiawi seluler",
+                    "E. Variabel kontrol"
+                ],
+                kunci: 2, // C
+                pembahasan: "Cahaya matahari adalah bagian dari faktor lingkungan luar (eksternal fisis) yang mempengaruhi arah dan kecepatan metabolisme pertumbuhan."
+            }
+        ];
+
+        let indexKuisSekarang = 0;
+        let skorKuis = 0;
+        let opsiDipilih = null;
+
+        // Render Kuis
+        function muatSoal() {
+            opsiDipilih = null;
+            document.getElementById('btn-next').disabled = true;
+            document.getElementById('btn-next').className = "bg-slate-300 text-slate-500 cursor-not-allowed py-2 px-4 rounded-xl text-xs font-bold flex items-center gap-1 transition-all duration-300";
+
+            const dataSoal = bankSoal[indexKuisSekarang];
+            document.getElementById('idx-sekarang').innerText = indexKuisSekarang + 1;
+            document.getElementById('skor-saat-ini').innerText = skorKuis;
+            document.getElementById('teks-soal').innerText = dataSoal.pertanyaan;
+
+            const areaOpsi = document.getElementById('opsi-jawaban');
+            areaOpsi.innerHTML = '';
+
+            dataSoal.opsi.forEach((teksOpsi, indeks) => {
+                const tombol = document.createElement('button');
+                tombol.type = "button";
+                tombol.className = "w-full text-left p-3 text-xs bg-white border border-slate-200 rounded-xl transition duration-200 hover:bg-slate-50 hover:border-slate-300 flex items-start gap-2 focus:outline-none focus:ring-2 focus:ring-emerald-500/20";
+                tombol.innerHTML = `
+                    <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-[10px] font-bold shrink-0">${String.fromCharCode(65 + indeks)}</span>
+                    <span class="text-slate-700 font-medium leading-relaxed">${teksOpsi.substring(3)}</span>
+                `;
+                tombol.onclick = () => pilihJawaban(indeks, tombol);
+                areaOpsi.appendChild(tombol);
+            });
+        }
+
+        function pilihJawaban(indeks, elemenTombol) {
+            if (opsiDipilih !== null) return; // Mencegah pemilihan ulang setelah terjawab
+            
+            opsiDipilih = indeks;
+            const dataSoal = bankSoal[indexKuisSekarang];
+            const areaOpsi = document.getElementById('opsi-jawaban');
+            const listTombol = areaOpsi.querySelectorAll('button');
+
+            // Cek kebenaran jawaban
+            if (indeks === dataSoal.kunci) {
+                // Benar
+                skorKuis += 10;
+                document.getElementById('skor-saat-ini').innerText = skorKuis;
+                elemenTombol.className = "w-full text-left p-3 text-xs bg-emerald-50 border-2 border-emerald-500 rounded-xl flex items-start gap-2 focus:outline-none";
+                elemenTombol.querySelector('span').className = "w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0";
+            } else {
+                // Salah
+                elemenTombol.className = "w-full text-left p-3 text-xs bg-rose-50 border-2 border-rose-400 rounded-xl flex items-start gap-2 focus:outline-none";
+                elemenTombol.querySelector('span').className = "w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0";
+                
+                // Highlight jawaban benar yang seharusnya
+                const tombolBenar = listTombol[dataSoal.kunci];
+                tombolBenar.className = "w-full text-left p-3 text-xs bg-emerald-50 border-2 border-emerald-500 rounded-xl flex items-start gap-2 focus:outline-none";
+                tombolBenar.querySelector('span').className = "w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0";
+            }
+
+            // Tampilkan penjelasan / pembahasan kecil di bawah opsi
+            const boxPembahasan = document.createElement('div');
+            boxPembahasan.className = "p-3 bg-slate-100 border border-slate-200 rounded-xl text-[11px] text-slate-700 leading-relaxed mt-3";
+            boxPembahasan.innerHTML = `<strong>Pembahasan:</strong> ${dataSoal.pembahasan}`;
+            areaOpsi.appendChild(boxPembahasan);
+
+            // Aktifkan tombol berikutnya
+            const btnNext = document.getElementById('btn-next');
+            btnNext.disabled = false;
+            btnNext.className = "bg-emerald-600 hover:bg-emerald-700 text-white py-2 px-4 rounded-xl text-xs font-bold flex items-center gap-1 transition-all duration-300 shadow-md shadow-emerald-600/10";
+        }
+
+        function nextSoal() {
+            if (indexKuisSekarang < bankSoal.length - 1) {
+                indexKuisSekarang++;
+                muatSoal();
+            } else {
+                // Tampilkan Hasil Akhir
+                document.getElementById('area-kuis').classList.add('hidden');
+                document.getElementById('hasil-kuis').classList.remove('hidden');
+                document.getElementById('nilai-akhir').innerText = skorKuis;
+                
+                let pesan = "Terus belajar dan tingkatkan lagi pemahaman kamu!";
+                if (skorKuis >= 80) {
+                    pesan = "Luar biasa cerdas! Kamu sangat memahami materi ini!";
+                } else if (skorKuis >= 60) {
+                    pesan = "Kinerja yang bagus! Tinggal sedikit belajar lagi.";
+                }
+                document.getElementById('pesan-kelulusan').innerText = pesan;
+            }
+        }
+
+        function restartKuis() {
+            indexKuisSekarang = 0;
+            skorKuis = 0;
+            document.getElementById('area-kuis').classList.remove('hidden');
+            document.getElementById('hasil-kuis').classList.add('hidden');
+            muatSoal();
+        }
+
+        // Mulai kuis secara default saat pertama kali dimuat
+        muatSoal();
+    </script>
+</body>
+</html>
